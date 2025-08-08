@@ -10,18 +10,25 @@ import {
 import clsx from 'clsx'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
-// import { Logo } from '@/components/Logo'
+import Logo from '@/images/logo.png'
+import Image from 'next/image'
 import { NavLink } from '@/components/NavLink'
 
 function MobileNavLink({
   href,
   children,
+  className = '',
 }: {
   href: string
   children: React.ReactNode
+  className?: string
 }) {
   return (
-    <PopoverButton as={Link} href={href} className="block w-full p-2">
+    <PopoverButton
+      as={Link}
+      href={href}
+      className={`block w-full p-6 ${className}`}
+    >
       {children}
     </PopoverButton>
   )
@@ -69,13 +76,15 @@ function MobileNavigation() {
       />
       <PopoverPanel
         transition
-        className="absolute inset-x-0 top-full mt-4 flex origin-top flex-col rounded-2xl bg-white p-4 text-lg tracking-tight text-slate-900 shadow-xl ring-1 ring-slate-900/5 data-closed:scale-95 data-closed:opacity-0 data-enter:duration-150 data-enter:ease-out data-leave:duration-100 data-leave:ease-in"
+        className="absolute inset-x-0 top-full mt-4 flex origin-top flex-col rounded-xs bg-[#e0cdb7] pt-12 pb-12 font-display text-lg tracking-tight text-slate-900 shadow-xl ring-1 ring-slate-900/5 data-closed:scale-95 data-closed:opacity-0 data-enter:duration-150 data-enter:ease-out data-leave:duration-100 data-leave:ease-in"
       >
-        <MobileNavLink href="/about">About</MobileNavLink>
-        <MobileNavLink href="/gallery">Gallery</MobileNavLink>
-        <MobileNavLink href="/team">Meet the team</MobileNavLink>
-        <MobileNavLink href="/contact">Contact</MobileNavLink>
-        <hr className="m-2 border-slate-300/40" />
+        <hr className="border-2 border-slate-900/40" />
+        <MobileNavLink href="/club" className="bg-slate-900 text-white">
+          JOIN THE CLUB
+        </MobileNavLink>{' '}
+        <hr className="border-2 border-slate-900/40" />
+        <MobileNavLink href="/contact">CONTACT</MobileNavLink>
+        <hr className="border-2 border-slate-900/40" />
       </PopoverPanel>
     </Popover>
   )
@@ -83,26 +92,29 @@ function MobileNavigation() {
 
 export function Header() {
   return (
-    <header className="py-10">
+    <header className="bg-[#e0cdb7] py-2">
       <Container>
         <nav className="relative z-50 flex justify-between">
           <div className="flex items-center md:gap-x-12">
-            <Link href="/" aria-label="Home">
-              {/* <Logo className="h-10 w-auto" /> */}
-              Logo Here
+            <Link href="/">
+              <Image
+                src={Logo}
+                alt="Smile & Lift Club Logo"
+                className="h-24 w-auto"
+              />
             </Link>
             <div className="hidden md:flex md:gap-x-6">
-              <NavLink href="/about">About</NavLink>
-              <NavLink href="/gallery">Gallery</NavLink>
-              <NavLink href="/team">Meet the team</NavLink>
-              <NavLink href="/contact">Contact</NavLink>
+              <NavLink href="/club">JOIN THE CLUB</NavLink>
+              <NavLink href="/contact">CONTACT</NavLink>
             </div>
           </div>
           <div className="flex items-center gap-x-5 md:gap-x-8">
-            <Button href="/register" color="blue">
-              <span>
-                Sign up today <span className="hidden lg:inline">today</span>
-              </span>
+            <Button
+              href="https://apps.apple.com/gb/app/smile-lift/id6747874536"
+              color="slate"
+  className="py-1 px-2 text-xs sm:px-3 sm:text-sm md:px-4 md:text-base lg:px-4 lg:text-lg"
+            >
+              <span className="font-display">JOIN TODAY</span>
             </Button>
             <div className="-mr-1 md:hidden">
               <MobileNavigation />

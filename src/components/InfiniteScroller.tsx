@@ -16,8 +16,7 @@ export const InfiniteScroller = ({
 }: Props) => {
   const prefersReducedMotion = false;
 
-  let scrollerStates = "overflow-hidden w-screen ";
-  let innerScrollerStates = "flex-wrap items-center justify-center";
+let scrollerStates = "overflow-hidden w-full ";  let innerScrollerStates = "flex-wrap items-center justify-center";
 
   if (!prefersReducedMotion) {
     scrollerStates +=

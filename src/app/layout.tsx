@@ -8,11 +8,24 @@ import '@/styles/tailwind.css'
 export const metadata: Metadata = {
   title: {
     template: '%s',
-    default: 'Template',
+    default: 'Smile & Lift Club',
   },
-  description: 'Description template',
+  description:
+"",
+  icons: {
+    icon: '/dumbell.png',
+  },
+  openGraph: {
+    images: [
+      {
+        url: 'https://bexford.co.uk/bex-ford-logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Bex Ford Logo',
+      },
+    ],
+  },
 }
-
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',

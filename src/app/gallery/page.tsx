@@ -40,7 +40,7 @@ export default function GalleryPage() {
   return (
     <>
       <Header />
-      <div className="bg-gray-900 py-24 sm:py-32">
+      <div className="bg-gray-700 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-white sm:text-5xl">
@@ -62,20 +62,24 @@ export default function GalleryPage() {
             >
               {people.map((person) => (
                 <SwiperSlide key={person.name}>
-                  <Image
-                    alt=""
-                    src={person.imageUrl}
-                    width={400}
-                    height={372}
-                    className="aspect-14/13 w-full rounded-2xl object-cover"
-                    unoptimized
-                    loading="lazy"
-                  />
-                  <h3 className="mt-6 text-lg/8 font-semibold tracking-tight text-white">
-                    {person.name}
-                  </h3>
-                  <p className="text-base/7 text-gray-300">{person.role}</p>
-                  <p className="text-sm/6 text-gray-500">{person.location}</p>
+                  <div className="mx-auto flex max-w-xs flex-col items-center rounded-lg bg-white px-4 pt-4 pb-6 shadow-lg">
+                    <Image
+                      alt="images of the gym"
+                      src={person.imageUrl}
+                      width={400}
+                      height={372}
+                      className="aspect-14/13 w-full rounded-md border border-gray-200 object-cover"
+                      unoptimized
+                      loading="lazy"
+                    />
+                    <div className="mt-4 text-center">
+                      <h3 className="text-base font-bold text-gray-900">
+                        {person.name}
+                      </h3>
+                      <p className="text-sm text-gray-700">{person.role}</p>
+                      <p className="text-xs text-gray-400">{person.location}</p>
+                    </div>
+                  </div>
                 </SwiperSlide>
               ))}
             </Swiper>
@@ -87,20 +91,24 @@ export default function GalleryPage() {
           >
             {people.map((person) => (
               <li key={person.name}>
-                <Image
-                  alt=""
-                  src={person.imageUrl}
-                  width={400}
-                  height={372}
-                  className="aspect-14/13 w-full rounded-2xl object-cover"
-                  unoptimized
-                  loading="lazy"
-                />
-                <h3 className="mt-6 text-lg/8 font-semibold tracking-tight text-white">
-                  {person.name}
-                </h3>
-                <p className="text-base/7 text-gray-300">{person.role}</p>
-                <p className="text-sm/6 text-gray-500">{person.location}</p>
+                <div className="mx-auto flex max-w-xs flex-col items-center rounded-lg bg-white px-4 pt-4 pb-6 shadow-lg">
+                  <Image
+                    alt="images of the gym"
+                    src={person.imageUrl}
+                    width={400}
+                    height={372}
+                    className="aspect-14/13 w-full rounded-md border border-gray-200 object-cover"
+                    unoptimized
+                    loading="lazy"
+                  />
+                  <div className="mt-4 text-center">
+                    <h3 className="text-base font-bold text-gray-900">
+                      {person.name}
+                    </h3>
+                    <p className="text-sm text-gray-700">{person.role}</p>
+                    <p className="text-xs text-gray-400">{person.location}</p>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
